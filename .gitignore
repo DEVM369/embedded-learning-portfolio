@@ -1,0 +1,22 @@
+# Generated and local files
+**/build/
+**/Debug/
+**/Release/
+*.o
+*.obj
+*.elf
+*.hex
+*.bin
+*.map
+*.log
+
+# Local editor settings
+.vscode/
+.idea/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+sdkconfig
+sdkconfig.old
