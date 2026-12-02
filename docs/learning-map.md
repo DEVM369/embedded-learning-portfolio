@@ -1,66 +1,70 @@
-# 学习地图
+# 嵌入式学习地图
 
-这套笔记按知识依赖关系排列。阅读时从程序和电路基础出发，再学习 MCU 外设、通信协议、实时操作系统、Linux 和项目工程实践。每章末尾都有练习或下一步入口。
+[第一课](first-lab.md) · [全部章节](README.md) · [四个项目](../projects/README.md)
 
-## 路线总览
+C 和电路可以并行学习。两条线在第一次操作 GPIO 时汇合。进入项目后，按数据停下来的位置回看对应章节。
 
 ```mermaid
 flowchart TD
-    A[C 语言] --> B[数据结构与算法]
-    A --> C[数字逻辑]
-    D[电子电路] --> E[51 单片机]
-    C --> E
-    A --> E
-    E --> F[STM32 外设]
-    F --> G[UART/I2C/SPI/CAN等接口]
-    F --> H[FreeRTOS]
-    G --> I[端到端项目]
-    H --> I
-    A --> J[嵌入式 Linux]
-    J --> I
-    I --> K[测量调试与工程发布]
+  A["C 与数据结构"] --> M["MCU、外设与 DMA"]
+  B["电路、逻辑与 PCB"] --> M
+  M --> R["FreeRTOS 与通信"]
+  A --> L["Linux 工作站与应用"]
+  R --> P["设备项目与联调"]
+  L --> P
+  B --> D["仪器与调试"]
+  D --> P
 ```
 
-## 第一阶段：读懂和组织程序
+## 1. 编程与数据结构
 
-1. [C 语言基础与进阶](01-c-language/c-language.md) — 从构建和类型到指针、内存、模块和文件 I/O。
-2. [数据结构与算法](01-c-language/data-structures.md) — 复杂度、数组、链表、栈、队列、哈希、树、查找和排序。
+不用开发板。先完成温度帧和设备记录表，再把四个元素画成数组、链表和环形队列，比较插入或删除时会移动哪些数据。
 
-## 第二阶段：理解硬件怎样工作
+[第一课：在电脑上解一帧温度数据](first-lab.md) · [C 语言基础与进阶](01-c-language/c-language.md) · [数据结构与算法](01-c-language/data-structures.md) · [C 综合练习：设备记录表](01-c-language/c-records.md)
 
-3. [电子电路基础](02-foundations/electronics.md) — 电压、电流、电阻、功率、元件、供电和测量。
-4. [数字电路](02-foundations/digital-logic.md) — 逻辑门、加法器、锁存器、触发器、寄存器、ALU 和简单计算机。
-5. [PCB 设计流程](02-foundations/pcb-workflow.md) — 需求、原理图、封装、布局布线、规则检查、制造文件和上电验证。
+## 2. 电路、逻辑与制板
 
-## 第三阶段：从 GPIO 到 MCU 工程
+用万用表测直流电压前，在纸上标出电源、参考地和回路。先预测某节点电压，再决定探针接在哪里。用真值表检查逻辑，用原理图和封装图检查实物引脚。
 
-6. [51 单片机](03-mcu/mcs51.md) — GPIO、数码管、按键消抖、中断、定时器、UART、I²C 和常见显示模块。
-7. [STM32](03-mcu/stm32.md) — Cortex-M 启动、时钟、GPIO、定时器、PWM、UART、DMA、ADC、SPI 和 I²C。
-8. [固件工程进阶](03-mcu/advanced-firmware.md) — 模块边界、升级流程、镜像校验、看门狗、恢复和发布记录。
-9. [MCU 固件安全基础](03-mcu/security.md) — 安全启动、签名、密钥、调试访问和安全升级。
+[电路与元件](02-foundations/electronics.md) · [从逻辑门到简单计算机](02-foundations/digital-logic.md) · [从原理图到 PCB](02-foundations/pcb-workflow.md)
 
-## 第四阶段：通信和并发
+## 3. 单片机与固件
 
-10. [FreeRTOS](04-realtime/freertos.md) — 任务状态、调度、周期任务、队列、信号量、互斥、栈和中断配合。
-11. [CAN 总线](04-realtime/can.md) — 物理层、帧、仲裁、位时序、过滤器和双节点验证。
-12. [常见通信接口与协议](04-realtime/connectivity.md) — UART、I²C、SPI、RS-485、Modbus、Ethernet、Wi-Fi、BLE、LoRa、MQTT、HTTP 和 WebSocket。
+准备手头板卡的原理图、数据手册和串口工具。一次只接入一个外设，从时钟、引脚、信号到数据，逐个核对。没有板卡时可以先做定时器分频、采样量化和功耗预算题。
 
-## 第五阶段：Linux 设备与网关
+[51 单片机与外设](03-mcu/mcs51.md) · [STM32 启动与外设](03-mcu/stm32.md) · [STM32 外设实验](03-mcu/stm32-peripheral-labs.md) · [低功耗、RTC 与看门狗](03-mcu/stm32-low-power.md) · [固件工程与 Bootloader](03-mcu/advanced-firmware.md) · [固件安全基础](03-mcu/security.md) · [音频 SDK 实验](03-mcu/audio-sdk.md)
 
-13. [嵌入式 Linux](05-linux/embedded-linux.md) — 启动链、设备接口、文件描述符、进程线程、交叉编译、套接字、部署和网关消息流。
+## 4. 实时系统与通信
 
-## 第六阶段：观测、排错和交付
+先约定消息的含义、长度和单位。随后回答中断写入的数据由哪个任务读、如何叫醒它、缓冲满了怎么处理。用周期和队列深度估算是否来得及处理。
 
-14. [测量与调试](06-practice/measurement-debugging.md) — 万用表、示波器、逻辑分析仪、串口日志、SWD 和分层排错。
-15. [工程实践与公开发布](06-practice/engineering-workflow.md) — 目录结构、Git、复现文档、第三方许可、凭据检查和发布清单。
-16. [代表项目](../projects/README.md) — ESP32 语音助手、STM32 GPS 码表、Linux 网关、CAN 与 FreeRTOS。
+[常用接口与通信协议](04-realtime/connectivity.md) · [CAN 通信](04-realtime/can.md) · [FreeRTOS 任务与通信](04-realtime/freertos.md) · [FreeRTOS 内核机制](04-realtime/rtos-internals.md)
 
-## 学习时怎样验证自己
+## 5. Linux 与开发工具
 
-- 能用自己的话说明输入、处理和输出，而不是只记 API 名字。
-- 能从数据手册和原理图查出引脚、电平、时序和寄存器配置。
-- 能用仪器观察硬件现象，并从原始数据一路追到应用状态。
-- 能说明正常路径、边界值、失败行为、超时和恢复方式。
-- 能从干净的工程按文档重建环境，重复得到相同结果。
+在 Linux 工作站生成自己的测试文件。在一条命令或一次函数调用结束后，能解释退出状态、输入输出和日志，再把同一程序移到目标板。
 
-如果从零开始，按第一阶段进入。如果已经熟悉 C，可以直接学习电路基础和 MCU。对项目感兴趣，可以从[项目索引](../projects/README.md)开始，再回来补相应章节。
+[Linux 工作站、Shell 与版本控制](05-linux/shell-and-vcs.md) · [嵌入式 Linux](05-linux/embedded-linux.md)
+
+## 6. 板级应用实训
+
+从自己最熟悉的模块入手。画出供电和信号连接，再沿输入到输出列出每一处可观察量。进入整机联调前至少能单独证明一个外设和一条消息可用。
+
+[定位器、无线传输与低功耗](07-applications/tracker-low-power.md) · [减速电机与控制网关](07-applications/motor-control-gateway.md) · [智能门锁](07-applications/smart-lock.md) · [可视门铃](07-applications/video-doorbell.md) · [板级综合实训](07-applications/board-practicum.md)
+
+## 7. 测量、交付与复盘
+
+保留一份能复现故障的最小输入。把修改前后的日志、预期现象、测试范围和提交版本写在一起，最后检查另一位读者能否据此重复实验。
+
+[测量与故障定位](06-practice/measurement-debugging.md) · [工程组织与发布](06-practice/engineering-workflow.md) · [项目复盘与技术表达](06-practice/project-review.md)
+
+## 从项目倒查知识点
+
+| 现场问题 | 阅读路径 |
+| --- | --- |
+| 能唤醒，但听不到语音回复 | [语音助手](../projects/esp32-voice-assistant.md) → [网络与 WebSocket](04-realtime/connectivity.md) → [任务与缓冲](04-realtime/freertos.md) |
+| 定位串口有字节，码表读数没有变化 | [码表](../projects/stm32-bike-computer.md) → [UART 与 DMA](03-mcu/stm32.md) → [测量和调试](06-practice/measurement-debugging.md) |
+| 数据偶尔缺一半或两条挤在一起 | [Linux 网关拆包实验](../projects/linux-gateway.md) → [Linux 可靠 I/O](05-linux/embedded-linux.md) → [队列与缓冲区](01-c-language/data-structures.md#ds-queue) |
+| CAN 回环能收发，上总线却没有应答 | [CAN 项目](../projects/can-freertos.md) → [CAN 物理层](04-realtime/can.md#can-physical) → [示波器与逻辑分析仪](06-practice/measurement-debugging.md) |
+
+[回到首页](../README.md)

@@ -481,3 +481,7 @@ void insertion_sort(int *values, size_t length)
 10. 为一个 MCU 消息缓冲场景选择结构，写出容量估算和满队列策略。
 
 接下来可把环形缓冲区、队列和状态结构体应用到 [STM32 外设](../03-mcu/stm32.md)与[FreeRTOS 任务通信](../04-realtime/freertos.md)。
+
+---
+
+[上一章 · C 语言基础与进阶](c-language.md) · [章节索引](../README.md) · [下一章 · C 综合练习：设备记录表](c-records.md)

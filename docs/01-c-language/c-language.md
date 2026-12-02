@@ -559,3 +559,7 @@ int write_message(const char *path)
 10. 用调试器定位一个故意引入的数组越界或空指针问题。
 
 下一步可学习[数组、链表、栈、队列、哈希表与查找算法](data-structures.md#data-structures-start)。
+
+---
+
+[上一章 · 第一课：在电脑上解一帧温度数据](../first-lab.md) · [章节索引](../README.md) · [下一章 · 数据结构与算法](data-structures.md)
