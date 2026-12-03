@@ -1,0 +1,10 @@
+/managed_components/
+/dependencies.lock
+/sdkconfig*
+!/sdkconfig.defaults
+/models/
+*.wav
+*.onnx
+*.onnx.json
+__pycache__/
+.venv/

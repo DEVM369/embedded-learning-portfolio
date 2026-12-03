@@ -1,0 +1,15 @@
+menu "Voice station"
+    config VOICE_SSID
+        string "Wi-Fi SSID"
+        default ""
+    config VOICE_PASSWORD
+        string "Wi-Fi password"
+        default ""
+    config VOICE_ENDPOINT
+        string "Audio server URL (including /turn)"
+        default ""
+    config VOICE_THRESHOLD
+        int "Speech trigger (mean of absolute 16-bit samples)"
+        range 20 12000
+        default 450
+endmenu

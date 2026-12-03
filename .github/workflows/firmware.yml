@@ -1,0 +1,33 @@
+name: ESP32-S3 voice firmware
+
+on:
+  push:
+    paths:
+      - 'projects/esp32-voice-assistant/**'
+      - '.github/workflows/firmware.yml'
+  pull_request:
+    paths:
+      - 'projects/esp32-voice-assistant/**'
+      - '.github/workflows/firmware.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container: espressif/idf:v5.3.1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile ESP32-S3 firmware
+        shell: bash
+        working-directory: projects/esp32-voice-assistant
+        run: |
+          source /opt/esp/idf/export.sh
+          idf.py set-target esp32s3
+          idf.py build
+          test -s build/voice_station.bin
