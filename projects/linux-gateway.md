@@ -2,7 +2,7 @@
 
 我完成了 Linux 网关实践。网关需要在设备输入速率和网络处理速率不同的情况下，仍然识别出完整消息、分发工作并报告结果。本页用一条可以手工推演的消息解释这个过程。
 
-[四个代表项目](README.md) · [学习地图](../docs/learning-map.md)
+[运行网关与模拟传感器](linux-gateway/README.md) · [采集源码](linux-gateway/gateway.py) · [协议源码](linux-gateway/modbus.py) · [四个代表项目](README.md) · [学习地图](../docs/learning-map.md)
 
 ## 项目里的两种运行环境
 

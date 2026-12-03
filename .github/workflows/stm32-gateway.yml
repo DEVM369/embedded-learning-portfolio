@@ -1,0 +1,71 @@
+name: Build STM32 firmware and exercise the Linux gateway
+on:
+  push:
+    paths:
+      - 'projects/stm32-bike-computer/**'
+      - 'projects/linux-gateway/**'
+      - 'projects/can-freertos/**'
+      - '.github/workflows/stm32-gateway.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stm32:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install platformio==6.1.18
+      - name: Build both STM32F103 experiments
+        working-directory: projects/can-freertos
+        run: |
+          git clone --quiet --depth 1 -b V10.5.1 https://github.com/FreeRTOS/FreeRTOS-Kernel .deps/FreeRTOS-Kernel
+          pio run -e can_loopback -e rtos_queue
+          test -s .pio/build/can_loopback/firmware.elf
+          test -s .pio/build/rtos_queue/firmware.elf
+      - name: Build the GPS bike computer
+        env:
+          ARM_CC: clang
+          LD_LLD: ld.lld
+        working-directory: projects/stm32-bike-computer
+        run: |
+          python build.py host
+          python build.py board
+          test -s build/bike.elf
+
+  gateway:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y mosquitto mosquitto-clients
+      - name: Read registers and publish three messages
+        working-directory: projects/linux-gateway
+        run: |
+          python -m unittest -v test_gateway
+          sudo systemctl start mosquitto
+          python -u sensor.py >sensor.log 2>&1 &
+          sensor_pid=$!
+          trap 'kill "$sensor_pid" 2>/dev/null || true' EXIT
+          for i in {1..50}; do
+            grep -q 'Sensor at' sensor.log && break
+            sleep 0.1
+          done
+          grep -q 'Sensor at' sensor.log
+          # Subscribe to the temperature topic and wait for its SUBACK before polling the sensor.
+          stdbuf -oL mosquitto_sub -h 127.0.0.1 -t lab/gateway/temperature -C 3 -W 20 -d >received.log 2>&1 &
+          subscriber_pid=$!
+          for i in {1..80}; do
+            grep -q 'SUBACK' received.log && break
+            sleep 0.1
+          done
+          grep -q 'SUBACK' received.log
+          python gateway.py --broker 127.0.0.1 --count 3 --interval 0
+          wait "$subscriber_pid"
+          python -c "import json; values=[json.loads(line)['temp_x10'] for line in open('received.log') if line.startswith('{')]; assert values == [235,-50,261], values"

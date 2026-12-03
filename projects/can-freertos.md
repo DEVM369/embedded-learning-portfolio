@@ -2,11 +2,11 @@
 
 我分别复现了两组 STM32F1 实验。CAN 实验从发送邮箱追到接收 FIFO，FreeRTOS 实验从延时调用追到下一次任务被调度的时刻。两条路径放在一起读，可以理解将来设计任务接收 CAN 帧时需要约定哪些边界。
 
-[四个代表项目](README.md) · [学习地图](../docs/learning-map.md)
+[工程源码、接线与烧录步骤](can-freertos/README.md) · [CAN 控制器程序](can-freertos/src/can_loopback.c) · [FreeRTOS 任务与队列程序](can-freertos/src/rtos_queue.c) · [四个代表项目](README.md) · [学习地图](../docs/learning-map.md)
 
 ## CAN 静默回环：数据走到了哪一层
 
-工程选用 STM32F103ZET6。`Core/Src/main.c` 先初始化 GPIO、CAN 和 USART1，然后配置过滤器并启动 CAN。`can.c` 将 CAN 设为静默回环，过滤器掩码为零，接收到的帧进入 FIFO0。在这个配置下，控制器能在芯片内部回读自己的帧；验证双节点接线时需要另外切换到正常模式。
+工程选用 STM32F103ZET6。板级初始化设好时钟、GPIO 和 USART1，[CAN 程序](can-freertos/src/can_loopback.c) 配置控制器和过滤器。CAN 为静默回环，过滤器掩码为零，接收到的帧进入 FIFO0。在这个配置下，控制器能在芯片内部回读自己的帧；验证双节点接线时需要另外切换到正常模式。
 
 ```mermaid
 flowchart LR
