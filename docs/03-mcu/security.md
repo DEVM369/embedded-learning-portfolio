@@ -168,6 +168,18 @@ flowchart LR
 - [工程实践与公开发布](../06-practice/engineering-workflow.md)
 - [设备网络协议](../04-realtime/connectivity.md)
 
+<a name="lab"></a>
+
+## 动手实验 · 验证镜像元数据和版本
+
+在不重新计算认证值的情况下把版本字段改成 3，应得到 `untrusted metadata`。只保留摘要、去掉来源认证时，修改方可以一并更新摘要。这里用进程内临时密钥演示 HMAC，设备上使用公钥验签时，签发私钥由发布方持有，启动程序仅需可信公钥。
+
+[打开源文件](../../examples/mcu/update.py)。从仓库根目录执行以下命令。
+
+```sh
+python examples/mcu/update.py
+```
+
 ---
 
 [上一章 · 固件工程与 Bootloader](advanced-firmware.md) · [章节索引](../README.md) · [下一章 · 音频 SDK 实验](audio-sdk.md)

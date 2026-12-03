@@ -87,6 +87,18 @@ PCM 是按采样时刻排列的数值。16 kHz、单声道、16 bit PCM 每秒�
 
 要在另一平台继续做语音项目，可以对照 [ESP32 语音助手](../../projects/esp32-voice-assistant.md) 中的会话、音频与网络数据流，将已经验证的采集、播放和用户输入分别对应到新平台。
 
+<a name="lab"></a>
+
+## 动手实验 · 估算音频缓冲和响应时间
+
+PCM 为 16 kHz、单声道、16 bit，60 ms 共有 960 个样本、1920 字节，连续三帧占 5760 字节。把帧长改成 20 ms，算出同样三帧的内存和时延。接麦克风时从音频能量到按键或关键词事件逐段检查；短资源能播放而连续资源断续时，先查缓冲供给。
+
+[打开源文件](../../examples/mcu/peripherals.py)。从仓库根目录执行以下命令。
+
+```sh
+python examples/mcu/peripherals.py
+```
+
 ---
 
 [上一章 · 固件安全基础](security.md) · [章节索引](../README.md) · [下一章 · 常用接口与通信协议](../04-realtime/connectivity.md)

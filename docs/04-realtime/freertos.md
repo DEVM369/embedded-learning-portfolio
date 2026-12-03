@@ -260,6 +260,18 @@ volatile 不能替代任务同步。若多个上下文共享变量，使用队�
 
 阅读 [CAN 总线](can.md) 学习总线收发，再看[项目实践](../../projects/can-freertos.md)如何组织报文和任务。
 
+<a name="lab"></a>
+
+## 动手实验 · 在纸上排出五次采样的任务时间线
+
+先运行默认开销。采集任务在 tick 0、4 等时刻各入队一次，消费者每份需要两个 tick，第一份在 tick 3 边界完成。加上 `--cost 8` 后，观察队列深度何时到 2、哪一次采样被丢弃。这个离散模型便于手算；再用板端任务和串口时间戳核对真实调度。
+
+[打开源文件](../../examples/realtime/schedule.py)。从仓库根目录执行以下命令。
+
+```sh
+python examples/realtime/schedule.py
+```
+
 ---
 
 [上一章 · CAN 通信](can.md) · [章节索引](../README.md) · [下一章 · FreeRTOS 内核机制](rtos-internals.md)

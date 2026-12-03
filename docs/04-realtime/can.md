@@ -182,6 +182,18 @@ ACK 代表有其他节点正确接收到该帧。只有单个节点进行真实�
 5. 对比内部环回、静默监听和双节点正常通信能验证的范围。
 6. 设计 CAN 接收 ISR 与 FreeRTOS 任务之间的消息传递方式。
 
+<a name="lab"></a>
+
+## 动手实验 · 逐位找出仲裁失败的位置
+
+给两个标准数据帧设置 0x123 和 0x12B。从标识符的最高位向低位比较，在 bit 3 首次分歧，发送显性 0 的 0x123 继续发送。交换两个实参，获胜 ID 应相同；两个标识符相同则这一段无法区分。之后可在 [CAN 工程](../../projects/can-freertos/README.md) 核对接收 FIFO。
+
+[打开源文件](../../examples/realtime/bus.py)。从仓库根目录执行以下命令。
+
+```sh
+python examples/realtime/bus.py
+```
+
 ---
 
 [上一章 · 常用接口与通信协议](connectivity.md) · [章节索引](../README.md) · [下一章 · FreeRTOS 任务与通信](freertos.md)

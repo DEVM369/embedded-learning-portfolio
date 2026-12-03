@@ -49,7 +49,7 @@ static void show_sample(const unsigned char *frame, size_t length)
         puts("type error");
         return;
     }
-    unsigned int sum = (frame[0] + frame[1] + frame[2]) & 0xffu;
+    unsigned int sum = ((unsigned int)frame[0] + frame[1] + frame[2]) & 0xffu;
     if (sum != frame[3]) {
         puts("checksum error");
         return;
@@ -102,6 +102,19 @@ length error
 - 想把两次收到的半帧存起来，读 [队列与环形缓冲区](01-c-language/data-structures.md#ds-queue)。
 - 想接上硬件观察字节，读 [通信接口](04-realtime/connectivity.md) 和 [测量与调试](06-practice/measurement-debugging.md)。
 - 想追一条真实的设备数据链，读 [STM32 GPS 码表](../projects/stm32-bike-computer.md)，从串口语句看到屏幕上的读数。
+
+<a name="lab"></a>
+
+## 动手实验 · 把四个字节变成温度
+
+先把 `01 FD 00 FE` 分成类型、低位、高位与校验，得到 25.3 °C，再看程序输出的两行。将最后一个数组元素改为 `0xff` 重新编译，第一行应报告 `checksum error`。恢复后把数据填为 `01 2C 01 2E`，用第二个字节权重为 1、第三个权重为 256 解释 30.0 °C。
+
+[打开源文件](../examples/c/sample.c)。从仓库根目录执行以下命令，Windows PowerShell 的运行命令为 `.\sample.exe`。
+
+```sh
+gcc -std=c11 -Wall -Wextra examples/c/sample.c -o sample
+./sample
+```
 
 ---
 

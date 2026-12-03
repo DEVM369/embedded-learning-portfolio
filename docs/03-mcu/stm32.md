@@ -311,6 +311,18 @@ I²C 每传输一个字节后，接收方在第九个时钟位给出 ACK 或 NAC
 
 继续阅读 [FreeRTOS](../04-realtime/freertos.md) 学习并发任务，再用 [CAN](../04-realtime/can.md) 连接多个节点。模块设计和升级见[固件工程进阶](advanced-firmware.md)。
 
+<a name="lab"></a>
+
+## 动手实验 · 从时钟树推到示波器读数
+
+设定时器输入为 72 MHz，PSC=71、ARR=999、CCR=250。运行后应看到 1 kHz、25%。将 CCR 改成 500 并更新自检，频率应保持 1 kHz，高电平延长到 500 µs。若上板后的周期恰好差两倍，先对照芯片时钟树核对 APB 分频与定时器时钟。
+
+[打开源文件](../../examples/hardware/bench.py)。从仓库根目录执行以下命令。
+
+```sh
+python examples/hardware/bench.py
+```
+
 ---
 
 [上一章 · 51 单片机与外设](mcs51.md) · [章节索引](../README.md) · [下一章 · STM32 外设实验](stm32-peripheral-labs.md)

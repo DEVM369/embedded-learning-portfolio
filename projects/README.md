@@ -2,12 +2,12 @@
 
 这四个项目我都已经复现成功。可以从感兴趣的设备开始读，也可以先做表里的小练习，再对照项目中的模块和配置。
 
-| 项目 | 从哪里开始 | 能动手验证什么 |
+| 项目笔记 | 源码与运行 | 第一次可以做什么 |
 | --- | --- | --- |
-| [ESP32 语音助手](esp32-voice-assistant.md) | 麦克风、Opus 编码与 WebSocket 会话 | 算出一帧音频的样本数，分辨已唤醒、已上行和已播放三个状态 |
-| [STM32 GPS 自行车码表](stm32-bike-computer.md) | GPS 串口、DMA、LVGL 和触摸 | 将度分格式换成十进制度，核对速度和里程，追踪界面更新时间 |
-| [Linux 网关](linux-gateway.md) | 消息边界、并发队列与设备部署 | 在 Linux 终端运行拆包练习，从三段输入还原两条温度消息 |
-| [CAN 与 FreeRTOS 实践](can-freertos.md) | 控制器回环与独立的周期任务实验 | 计算 CAN 位速率并核对八字节载荷，推演不同延时写法的唤醒时刻 |
+| [ESP32 语音助手](esp32-voice-assistant.md) | [打开工程](esp32-voice-assistant/README.md) | 让 ESP32-S3 采集音频，连上本地服务，再把回复送到扬声器。 |
+| [STM32 GPS 自行车码表](stm32-bike-computer.md) | [打开工程](stm32-bike-computer/README.md) | 先在电脑回放 GPS 语句，再上 STM32F405 显示速度和累计里程。 |
+| [Linux 网关](linux-gateway.md) | [打开工程](linux-gateway/README.md) | 轮询 Modbus 寄存器，将温度写入 SQLite，配置 MQTT 后观察补发。 |
+| [CAN 与 FreeRTOS](can-freertos.md) | [打开工程](can-freertos/README.md) | 从 CAN 控制器回环收发开始，再观测两个实时任务和消息队列。 |
 
 刚接触硬件，可以先在电脑上完成 Linux 网关的消息实验、码表坐标换算和 CAN 位时序推导。有板卡后，再对照各页的启动步骤、接收数据和故障观察点做联调。
 

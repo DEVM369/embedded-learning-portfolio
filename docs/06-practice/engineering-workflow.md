@@ -212,6 +212,19 @@ Markdown 相对链接检查时同时验证大小写和文件名。GitHub 的标�
 - [Linux 部署与启动](../05-linux/embedded-linux.md)
 - [测量与调试](measurement-debugging.md)
 
+<a name="lab"></a>
+
+## 动手实验 · 先运行一条可重复的端到端验收
+
+用 `python -m unittest -v test_gateway` 运行回归，关注一次异常地址请求和一次断网后补发。将寄存器地址改错观察失败，再恢复原值，记录提交号、依赖和通过条件。临时数据库使每次测试从同一状态开始。
+
+[打开源文件](../../projects/linux-gateway/test_gateway.py)。从仓库根目录执行以下命令。
+
+```sh
+cd projects/linux-gateway
+python -m unittest -v test_gateway
+```
+
 ---
 
 [上一章 · 测量与故障定位](measurement-debugging.md) · [章节索引](../README.md) · [下一章 · 项目复盘与技术表达](project-review.md)

@@ -249,6 +249,8 @@ printf("%s, length=%zu\n", name, strlen(name));
 
 常见坑包括缓冲区越界、字符串缺少 `\0`、把多个字符的字符串常量误当成单个字符常量，以及误用不带长度限制的输入方式。
 
+**做一次“半行合法”的反例。** 打开 [日志输入](../../examples/c/log_reader/input.txt)，比较 `temp,23` 和 `temp,12x`。在 [parse 函数](../../examples/c/log_reader/reader.c) 中，找到逗号后把它改写为 `'\0'`，此时一块字符数组里有两个字符串。再观察 `strtol` 的结束指针：后一行仍指向 `x`，整行要计入拒绝数。用本章的[编译与回放步骤](#c-file-io)验证预测。
+
 <a id="c-functions"></a>
 ## 6. 函数、作用域与模块
 
@@ -360,6 +362,8 @@ int compare_values(int left, int right, CompareFn compare)
 
 指针安全检查包括初始化、有效生命周期、边界、对齐和所有权。不要把地址强制转换为整数后随意操作。寄存器访问、DMA 缓冲区和外设地址要遵循芯片文档和编译器约定。
 
+**追一次函数指针调用。** 在 [main.c](../../examples/c/log_reader/main.c) 观察 `show_sample` 和 `&count` 怎样传给 `read_samples`。在 [reader.c](../../examples/c/log_reader/reader.c) 的 `handler(line, (int)value, context)` 处设断点。每一条合法样本都会回到 `show_sample`；`context` 指向调用者的计数变量，`name` 则指向解析器下次读行就会复用的数组。若要在回调返回后长期保留名称，要另行复制字符。
+
 <a id="c-aggregate"></a>
 ## 8. 结构体、枚举与联合体
 
@@ -443,6 +447,8 @@ int allocate_values(size_t count, int **result)
 
 嵌入式系统可能没有足够堆空间，或要求内存分配具有确定时延。可根据系统设计使用静态数组、固定大小对象池或启动阶段一次性分配。
 
+**沿两种所有权读源码。** [链表](../../examples/c/linked_list.c)的每个节点独立分配，删除时先把上一个链接指向后继，再释放被删节点。[动态数组](../../examples/c/vector.c)整体扩容，插入前取出的元素指针可能失效。给两个 `free` 位置打断点，比较释放一个链表节点和释放整个数组时仍可使用的数据。
+
 <a id="c-preprocessor"></a>
 ## 10. 预处理、头文件与多文件工程
 
@@ -466,6 +472,14 @@ int sensor_read(void);
 条件编译可用于平台差异，但应集中管理配置宏，避免同一配置在多处定义产生冲突。
 
 链接器通过外部符号把模块连接起来。公共接口放头文件，模块私有函数可声明为 `static`。避免在头文件中定义普通全局变量，否则多个源文件包含后容易产生重复定义。
+
+**把编译和链接分两次做。** [reader.h](../../examples/c/log_reader/reader.h) 声明接口和回调类型，[reader.c](../../examples/c/log_reader/reader.c) 实现解析，[main.c](../../examples/c/log_reader/main.c) 决定输出。进入 `examples/c/log_reader` 后执行以下命令。仅把 `main.o` 交给链接器会缺少 `read_samples` 定义，同时交入两个目标文件后才有可执行程序。
+
+```sh
+gcc -std=c11 -Wall -Wextra -g -c reader.c -o reader.o
+gcc -std=c11 -Wall -Wextra -g -c main.c -o main.o
+gcc main.o reader.o -o log_reader
+```
 
 <a id="c-file-io"></a>
 ## 11. 标准输入输出与文件
@@ -493,6 +507,17 @@ int write_message(const char *path)
 `"r"` 读取已有文件，`"w"` 创建或清空后写入，`"a"` 追加写入。二进制内容使用带 `b` 的模式。读取时要区分“正常读到 EOF”和“发生错误”，可以用 `ferror` 检查。
 
 桌面 C 库提供标准文件流。很多裸机 MCU 没有文件系统，`printf` 也可能需要由板级代码重定向到串口或调试接口。
+
+**带文件输入跑通。** 完成上一节的构建后，在同一目录运行 `./log_reader input.txt`（PowerShell 用 `.\\log_reader.exe input.txt`）。应得到四行：
+
+```text
+temp=23
+led=1
+temp=-5
+accepted=3 rejected=2
+```
+
+两条错误分别是数值含尾字符和 LED 不在 0、1 范围内。再给 [input.txt](../../examples/c/log_reader/input.txt) 添加超过 31 字节的一行，其后加入 `led,0`。解析器会将整条超长行标记为错误，一直读到行尾才恢复；下一条有效数据仍能触发回调。去掉最后一行末尾的换行，最后一条有效记录仍会处理。用不存在的文件名运行，观察文件打开失败的错误输出和退出状态。
 
 <a id="c-embedded"></a>
 ## 12. 把 C 用到嵌入式设备
@@ -559,6 +584,19 @@ int write_message(const char *path)
 10. 用调试器定位一个故意引入的数组越界或空指针问题。
 
 下一步可学习[数组、链表、栈、队列、哈希表与查找算法](data-structures.md#data-structures-start)。
+
+<a name="lab"></a>
+
+## 动手实验 · 用 C 的类型和表达式读字节
+
+先找数组声明，再跟进函数参数。`sizeof sample` 在数组所在作用域取得整个数组的字节数；传入函数后需要显式长度。尝试把第二次调用的长度从 3 改成 4，预测错误行会怎样变化。然后调换两个数据字节，观察整数运算中哪个字节决定高位。
+
+[打开源文件](../../examples/c/sample.c)。从仓库根目录执行以下命令，Windows PowerShell 的运行命令为 `.\sample.exe`。
+
+```sh
+gcc -std=c11 -Wall -Wextra examples/c/sample.c -o sample
+./sample
+```
 
 ---
 

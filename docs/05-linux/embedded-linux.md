@@ -440,6 +440,19 @@ dmesg | tail -n 80       # 查看最近内核日志
 - [Linux 网关项目展示](../../projects/linux-gateway.md)
 - [嵌入式项目展示索引](../../projects/README.md)
 
+<a name="lab"></a>
+
+## 动手实验 · 从套接字读到持久化记录
+
+在两个终端分别运行模拟传感器和网关。跟踪一次连接从发送查询、读满消息头、读满寄存器，到 SQLite 提交的次序。观察数据库序号，再单独停掉传感器，确认失败采样没有生成记录。
+
+[打开源文件](../../projects/linux-gateway/gateway.py)。从仓库根目录执行以下命令。
+
+```sh
+cd projects/linux-gateway
+python -m unittest -v test_gateway
+```
+
 ---
 
 [上一章 · Linux 工作站、Shell 与版本控制](shell-and-vcs.md) · [章节索引](../README.md) · [下一章 · 定位器、无线传输与低功耗](../07-applications/tracker-low-power.md)

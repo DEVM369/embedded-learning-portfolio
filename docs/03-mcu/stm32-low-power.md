@@ -85,6 +85,18 @@ WWDG 按 APB 派生时钟倒数，必须在允许的窗口中刷新，太晚会�
 3. IWDG 使用上述参数但实测 LSI 为 37 kHz，预计多长时间复位？约 160000 / 37000 = 4.32 秒；换算时用分频后的计数频率。
 4. RTC 设闹钟 10 秒后唤醒，UART 日志只显示过去了数毫秒，如何核对？记录 RTC 计数差与 SysTick 差。两者使用不同的时钟域，休眠时节拍可能停走。
 
+<a name="lab"></a>
+
+## 动手实验 · 从工作占空比算平均电流
+
+每秒活动 40 ms、活动电流 35 mA，余下 960 ms 为 0.08 mA，结果为 1.477 mA 左右。将活动时间改成 80 ms，重算断言和下一次唤醒的预算。真机应分别记录唤醒瞬间、稳定运行和休眠电流，并计入板上 LED、稳压器和调试器的影响。
+
+[打开源文件](../../examples/mcu/peripherals.py)。从仓库根目录执行以下命令。
+
+```sh
+python examples/mcu/peripherals.py
+```
+
 ---
 
 [上一章 · STM32 外设实验](stm32-peripheral-labs.md) · [章节索引](../README.md) · [下一章 · 固件工程与 Bootloader](advanced-firmware.md)

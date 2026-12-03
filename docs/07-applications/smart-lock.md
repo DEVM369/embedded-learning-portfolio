@@ -62,6 +62,18 @@ Wi-Fi 用于建立网络连接。OTA 需要另一组状态：下载、验证、�
 2. **识别到一个槽位名，为什么还要查本地用户表？** 匹配结果只给出模组槽位。该槽位需关联到有效、未撤销且具有当次权限的用户。
 3. **如何检查“允许动作”与“动作成功”是否混淆？** 分别记录授权通过、驱动开始、执行结束和位置反馈或超时，并在故障路径上核对界面提示。
 
+<a name="lab"></a>
+
+## 动手实验 · 检查一次验证只产生一次动作
+
+沿 `request → timeout` 和 `request → verified` 两条路径对照状态。超时后到达的旧确认不应启动动作；执行中重复到达的确认也不应让 `drive_starts` 增加。最后将台架 LED 接到执行输出，只观察许可出现次数。
+
+[打开源文件](../../examples/applications/device_events.py)。从仓库根目录执行以下命令。
+
+```sh
+python examples/applications/device_events.py lock
+```
+
 ---
 
 [上一章 · 减速电机与控制网关](motor-control-gateway.md) · [章节索引](../README.md) · [下一章 · 可视门铃](video-doorbell.md)

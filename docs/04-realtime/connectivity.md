@@ -241,6 +241,18 @@ flowchart TD
 - [Linux 网络与套接字](../05-linux/embedded-linux.md)
 - [ESP32 语音助手项目](../../projects/esp32-voice-assistant.md)
 
+<a name="lab"></a>
+
+## 动手实验 · 从波形读 UART、I²C 和 SPI
+
+以 UART 字节 0x53 为例，输出从起始位到停止位共 10 位，数据按低位先发。I²C 设备地址 0x48 的读写地址字节分别为 0x91、0x90；第九个时钟观察应答。SPI 两个字节期间保持片选，第二个字节才得到寄存器数据。把三段输出与逻辑分析仪对应通道逐项核对。
+
+[打开源文件](../../examples/realtime/bus.py)。从仓库根目录执行以下命令。
+
+```sh
+python examples/realtime/bus.py
+```
+
 ---
 
 [上一章 · 音频 SDK 实验](../03-mcu/audio-sdk.md) · [章节索引](../README.md) · [下一章 · CAN 通信](can.md)

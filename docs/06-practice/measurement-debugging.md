@@ -186,6 +186,18 @@ SWD/JTAG 断点适合观察调用栈、寄存器和变量。发生 HardFault 时
 - [STM32 调试顺序](../03-mcu/stm32.md)
 - [CAN 总线故障定位](../04-realtime/can.md)
 
+<a name="lab"></a>
+
+## 动手实验 · 从逻辑分析仪时间戳还原 PWM
+
+先看 [边沿记录](../../examples/hardware/capture.csv)。连续上升沿位于 100 和 1100 µs，下降沿为 350 µs，因此周期 1000 µs、占空比 25%。把第一个下降沿改成 600 µs 后只应改变第一行的占空比。用实际仪器导出相同两列，确认单位为 µs、采样充分且通道参考地正确。
+
+[打开源文件](../../examples/hardware/measure.py)。从仓库根目录执行以下命令。
+
+```sh
+python examples/hardware/measure.py
+```
+
 ---
 
 [上一章 · 板级综合实训](../07-applications/board-practicum.md) · [章节索引](../README.md) · [下一章 · 工程组织与发布](engineering-workflow.md)

@@ -219,6 +219,19 @@ remaining=1 first=9
 
 完成基础版本后，可把 `CAPACITY` 提高到 1000，估计一次查找最多比较多少次，再与排序后用二分查找的读写成本比较。[数据结构与算法](data-structures.md)
 
+<a name="lab"></a>
+
+## 动手实验 · 检查设备记录能否保存、重读和更新
+
+跟踪编号 7 从亮度 40 更新到 65，再看删除后数组下标 0 的内容。把新增编号 9 的调用改成再次添加编号 7，观察程序在文件写入前怎样报告失败。恢复输入后再调整筛选阈值，区分数据的修改与只读遍历。
+
+[打开源文件](../../examples/c/records.c)。从仓库根目录执行以下命令，Windows PowerShell 的运行命令为 `.\records.exe`。
+
+```sh
+gcc -std=c11 -Wall -Wextra examples/c/records.c -o records
+./records
+```
+
 ---
 
 [上一章 · 数据结构与算法](data-structures.md) · [章节索引](../README.md) · [下一章 · 电路与元件](../02-foundations/electronics.md)

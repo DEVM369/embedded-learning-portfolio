@@ -4,16 +4,24 @@
 
 **第一次接触嵌入式，可以先在电脑上解一条温度消息。** 给定四个字节，先用纸笔算出 25.3 °C，再编译一段 C 程序核对结果。[开始第一课](docs/first-lab.md)
 
-[学习地图](docs/learning-map.md) · [全部章节与练习](docs/README.md) · [代表项目索引](projects/README.md)
+[学习地图](docs/learning-map.md) · [全部章节](docs/README.md) · [动手实验与源码](examples/README.md) · [四个项目工程](projects/README.md)
+
+第一次动手，只需要 Git 和 Python 3。从终端运行下面三行，程序会读取一段 PWM 边沿记录，输出两行 `1000 us  1000 Hz  25%`。它们对应两个相邻的完整周期。Windows 也可以用 `py -3` 运行最后一行，Linux 和 macOS 通常用 `python3`。
+
+```sh
+git clone https://github.com/DEVM369/embedded-learning-portfolio.git
+cd embedded-learning-portfolio
+python examples/hardware/measure.py
+```
 
 ## 四个代表项目
 
-| 项目 | 可以跟着追踪的问题 |
-| --- | --- |
-| [ESP32 语音助手](projects/esp32-voice-assistant.md) | 16 kHz 采样时，一帧 60 ms 的音频有多少个样本？如何分清唤醒、上行和播放分别是否正常？ |
-| [STM32 GPS 自行车码表](projects/stm32-bike-computer.md) | 怎样从串口读入定位语句，把速度和位置送到 LVGL 界面？ |
-| [Linux 网关](projects/linux-gateway.md) | 同一条消息分几次才收到，怎样组帧、排队，交给业务线程？ |
-| [CAN 与 FreeRTOS](projects/can-freertos.md) | 在 CAN 回环练习中核对报文；在另一组 FreeRTOS 实验中比较两种延时产生的唤醒时刻。 |
+| 项目笔记 | 源码与运行 | 第一次可以做什么 |
+| --- | --- | --- |
+| [ESP32 语音助手](projects/esp32-voice-assistant.md) | [打开工程](projects/esp32-voice-assistant/README.md) | 让 ESP32-S3 采集音频，连上本地服务，再把回复送到扬声器。 |
+| [STM32 GPS 自行车码表](projects/stm32-bike-computer.md) | [打开工程](projects/stm32-bike-computer/README.md) | 先在电脑回放 GPS 语句，再上 STM32F405 显示速度和累计里程。 |
+| [Linux 网关](projects/linux-gateway.md) | [打开工程](projects/linux-gateway/README.md) | 轮询 Modbus 寄存器，将温度写入 SQLite，配置 MQTT 后观察补发。 |
+| [CAN 与 FreeRTOS](projects/can-freertos.md) | [打开工程](projects/can-freertos/README.md) | 从 CAN 控制器回环收发开始，再观测两个实时任务和消息队列。 |
 
 ## 按主题查阅
 

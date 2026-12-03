@@ -152,6 +152,18 @@ SVN 服务端保存中央仓库与全局修订号，客户端检出工作副本�
 
 **自测**：日志字段正确却被算作非法，先用 `od -c sample.log` 查看是否多了分隔符、空级别或其他不可见字符。Git 中的同学还看不到刚修的脚本，先确认修复属于哪个本地提交、对应分支是否推到期望的远端。SVN 同学读到旧版，则看其工作副本 URL、修订和更新结果。
 
+<a name="lab"></a>
+
+## 动手实验 · 用退出状态区分告警与格式错误
+
+输入文件含两条 INFO 和两条 WARN。脚本读到末行后输出 `INFO=2 WARN=2 INVALID=0`。复制数据到新文件，追加 `4|DEBUG|trace` 再运行，INVALID 应增加到 1，退出状态变为 1。用 `git diff` 对照你改动的输入，记录哪一行导致结果变化。
+
+[打开源文件](../../examples/linux/count-log.sh)。从仓库根目录执行以下命令。
+
+```sh
+sh examples/linux/count-log.sh examples/linux/sample.txt
+```
+
 ---
 
 [上一章 · FreeRTOS 内核机制](../04-realtime/rtos-internals.md) · [章节索引](../README.md) · [下一章 · 嵌入式 Linux](embedded-linux.md)

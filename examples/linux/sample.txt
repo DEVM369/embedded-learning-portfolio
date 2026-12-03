@@ -1,0 +1,4 @@
+0|INFO|boot
+1|WARN|queue full
+2|INFO|sent
+3|WARN|retry

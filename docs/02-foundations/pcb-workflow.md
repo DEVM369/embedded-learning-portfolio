@@ -271,6 +271,18 @@ DRC 通过表示规则检查没有报告相应问题，不能证明原理图或�
 
 完成本章后，可以从[电子电路基础](electronics.md)回顾元件和测量，再进入[51 单片机](../03-mcu/mcs51.md)开始硬件控制。
 
+<a name="lab"></a>
+
+## 动手实验 · 逐个焊盘对照网络
+
+看最后的 `pad / expected / actual`。J1.TX 被接到错误的网络，TP1 尚未连接。将 `routed` 中这两处修正，确认差异列表变空，并将自检期望更新为 0。回到自己的 PCB，从网表定位相同的符号引脚、焊盘号和网络名，再运行 EDA 的 ERC、DRC；本例的字典检查只覆盖连接关系。
+
+[打开源文件](../../examples/hardware/bench.py)。从仓库根目录执行以下命令。
+
+```sh
+python examples/hardware/bench.py
+```
+
 ---
 
 [上一章 · 从逻辑门到简单计算机](digital-logic.md) · [章节索引](../README.md) · [下一章 · 51 单片机与外设](../03-mcu/mcs51.md)

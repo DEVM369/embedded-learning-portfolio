@@ -268,6 +268,18 @@ PC --地址--> 程序存储器               ↓
 
 下一步可看[PCB 设计流程](pcb-workflow.md)了解如何把逻辑电路落到板上，也可继续到[51 单片机](../03-mcu/mcs51.md)观察软件怎样配置硬件状态。
 
+<a name="lab"></a>
+
+## 动手实验 · 从三个输入列出全加器的八种状态
+
+运行后只看 `A B Cin | S Cout` 八行。对于 1、1、1，和位、进位都为 1；对每行都可用 `A+B+Cin=S+2*Cout` 检查。再看 `latched_count` 的五个时钟边沿，第二次使能为零，寄存器会保留前一次输出。把模数从 4 改成 8 后重新推演溢出点，并相应修改自检期望。
+
+[打开源文件](../../examples/hardware/bench.py)。从仓库根目录执行以下命令。
+
+```sh
+python examples/hardware/bench.py
+```
+
 ---
 
 [上一章 · 电路与元件](electronics.md) · [章节索引](../README.md) · [下一章 · 从原理图到 PCB](pcb-workflow.md)
